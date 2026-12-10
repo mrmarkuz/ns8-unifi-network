@@ -16,14 +16,14 @@ repobase="${REPOBASE:-ghcr.io/mrmarkuz}"
 reponame="unifi-network"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 # Create a new empty container image
 container=$(buildah from scratch)
 
 # Reuse existing nodebuilder-unifi-network container, to speed up builds
 if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-unifi-network; then
     echo "Pulling NodeJS runtime..."
-    buildah from --name nodebuilder-unifi-network -v "${PWD}:/usr/src:Z" docker.io/library/node:26.14.0-slim
+    buildah from --name nodebuilder-unifi-network -v "${PWD}:/usr/src:Z" docker.io/library/node:26.15.0-slim
     buildah run nodebuilder-unifi-network sh -c "npm install -g corepack@${corepack_version} && corepack enable"
 fi
 
@@ -42,8 +42,8 @@ buildah config --entrypoint=/ \
     --label="org.nethserver.authorizations=traefik@node:routeadm node:fwadm" \
     --label="org.nethserver.tcp-ports-demand=1" \
     --label="org.nethserver.rootfull=0" \
-	--label="org.nethserver.min-core=3.20.1" \
-    --label="org.nethserver.images=docker.io/linuxserver/unifi-network-application:10.6.109-ls158 docker.io/mongo:8.0.38" \
+    --label="org.nethserver.min-core=3.20.1" \
+    --label="org.nethserver.images=docker.io/linuxserver/unifi-network-application:10.6.109-ls158 docker.io/mongo:8.0.40" \
     "${container}"
 # Commit the image
 buildah commit "${container}" "${repobase}/${reponame}"
