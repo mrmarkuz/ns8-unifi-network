@@ -23,7 +23,7 @@ container=$(buildah from scratch)
 # Reuse existing nodebuilder-unifi-network container, to speed up builds
 if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-unifi-network; then
     echo "Pulling NodeJS runtime..."
-    buildah from --name nodebuilder-unifi-network -v "${PWD}:/usr/src:Z" docker.io/library/node:26.14.0-slim
+    buildah from --name nodebuilder-unifi-network -v "${PWD}:/usr/src:Z" docker.io/library/node:26.15.0-slim
     buildah run nodebuilder-unifi-network sh -c "npm install -g corepack@${corepack_version} && corepack enable"
 fi
 
